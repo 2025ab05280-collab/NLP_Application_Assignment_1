@@ -3,7 +3,23 @@ const check = document.getElementById('check');
 const status = document.getElementById('status');
 const output = document.getElementById('output');
 const results = document.getElementById('results');
+const counter = document.getElementById('counter');
 let version = 0;
+
+input.addEventListener('input', () => {
+  counter.textContent = `${input.value.length.toLocaleString()} / 5,000`;
+  if (check.disabled) {
+    version++;
+    check.disabled = false;
+    status.textContent = 'Text changed. Check again to update the results.';
+  } else if (!output.hidden) status.textContent = 'Text changed. Check again to update the results.';
+});
+input.addEventListener('keydown', event => {
+  if (event.key === 'Enter' && (event.ctrlKey || event.metaKey) && !check.disabled) {
+    event.preventDefault();
+    document.getElementById('form').requestSubmit();
+  }
+});
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -53,6 +69,7 @@ function renderResult(result, index, total) {
 document.getElementById('clear').addEventListener('click', () => {
   version++;
   input.value = '';
+  counter.textContent = '0 / 5,000';
   results.replaceChildren();
   output.hidden = true;
   status.textContent = '';

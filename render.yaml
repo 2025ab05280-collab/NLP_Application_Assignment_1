@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: grammar-checker
+    runtime: python
+    plan: free
+    buildCommand: pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install -r requirements-render.txt && python -m nltk.downloader punkt_tab
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --timeout 180
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
