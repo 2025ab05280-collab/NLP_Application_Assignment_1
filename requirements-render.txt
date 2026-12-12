@@ -1,6 +1,0 @@
-Flask>=3,<4
-gunicorn>=23,<24
-transformers>=4.45,<5
-torch>=2.2
-sentencepiece
-nltk>=3.9
