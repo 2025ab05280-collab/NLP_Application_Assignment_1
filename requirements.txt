@@ -1,0 +1,7 @@
+Flask>=3,<4
+streamlit>=1.40,<2
+transformers>=4.45,<5
+torch>=2.2
+sentencepiece
+nltk>=3.9
+pandas>=2
