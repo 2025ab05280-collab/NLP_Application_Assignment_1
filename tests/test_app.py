@@ -4,6 +4,14 @@ import app
 
 
 class CorrectionTests(unittest.TestCase):
+    @patch('app.t5', return_value='She goes to college.')
+    def test_api_returns_safe_highlighted_comparison(self, _):
+        response = app.app.test_client().post('/correct', json={'text': 'She go to college.'})
+        self.assertEqual(response.status_code, 200)
+        result = response.get_json()['results'][0]
+        self.assertIn('class="modified"', result['original_html'])
+        self.assertIn('class="modified"', result['corrected_html'])
+
     def test_categories_for_model_edits(self):
         cases = [
             ('She go to college.', 'She goes to college.', 'Subject–verb agreement'),

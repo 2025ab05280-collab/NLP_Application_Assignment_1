@@ -2,6 +2,7 @@ import re
 from functools import lru_cache
 from difflib import SequenceMatcher
 from flask import Flask, request, jsonify, render_template
+from highlight import highlight_changes
 
 app = Flask(__name__)
 
@@ -68,7 +69,8 @@ def correct(s, mode='t5'):
         category = classify_edit(s, start, s[start:end], suggestion)
         errors.append(dict(start=start, end=end, incorrect=s[start:end], suggestion=suggestion,
                            category=category, explanation='Heuristic classification of a T5 suggestion; review in context.', rule='T5'))
-    return dict(original=s, corrected=result, errors=errors,
+    original_html, corrected_html = highlight_changes(s, result)
+    return dict(original=s, corrected=result, errors=errors, original_html=original_html, corrected_html=corrected_html,
                 error_category=', '.join(sorted({e['category'] for e in errors})) if errors else 'No change proposed')
 
 @app.get('/')
